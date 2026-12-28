@@ -20,11 +20,19 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build all plugins
-        id: build_all
+      - name: Unzip & build all plugins
         shell: bash
         run: |
-          mkdir -p compiled-jars build-logs
+          mkdir -p _src compiled-jars build-logs
+
+          while IFS= read -r -d '' z; do
+            case "$(basename "$z")" in
+              *\[OLD\]*) continue ;;
+            esac
+            echo "=== Extracting $z ==="
+            unzip -q -o "$z" -d "_src/$(basename "$z" .zip)"
+          done < <(find . -maxdepth 2 -name "*.zip" -print0 | sort -z)
+
           OK=()
           FAIL=()
 
@@ -85,4 +93,5 @@ jobs:
           name: build-logs
           path: build-logs/*.log
           if-no-files-found: ignore
+
 

@@ -92,7 +92,3 @@ jobs:
           name: build-logs
           path: build-logs/*.log
           if-no-files-found: ignore
-
-          name: build-logs
-          path: build-logs/*.log
-          if-no-files-found: ignore
